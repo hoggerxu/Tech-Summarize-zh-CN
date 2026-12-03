@@ -2,7 +2,7 @@
     <div class="inline-drawer">
         <div class="inline-drawer-toggle inline-drawer-header">
             <div class="flex-container alignitemscenter margin0">
-                <b>Tech-Summarize</b>
+                <b>Tech-Summarize（分段总结）</b>
                 <i id="tsExtensionPopoutButton" class="fa-solid fa-window-restore menu_button margin0"></i>
             </div>
             <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
@@ -64,21 +64,21 @@
                     <div class="ts_section_header">
                         <b>人物</b>
                         <div class="ts_section_header_buttons">
-                            <div id="ts_force_summarize_characters" class="menu_button menu_button_icon margin0" title="Summarize 人物 now">
+                            <div id="ts_force_summarize_characters" class="menu_button menu_button_icon margin0" title="立即总结人物">
                                 <i class="fa-solid fa-database"></i>
                             </div>
                             <div id="ts_section_settings_toggle_characters" class="menu_button menu_button_icon margin0" title="分区设置">
                                 <i class="fa-solid fa-cog"></i>
                             </div>
-                            <div id="ts_section_content_restore_characters" class="menu_button menu_button_icon margin0" title="Restore previous 人物 summary">
+                            <div id="ts_section_content_restore_characters" class="menu_button menu_button_icon margin0" title="恢复上一个人物摘要">
                                 <i class="fa-solid fa-clock-rotate-left"></i>
                             </div>
                         </div>
                     </div>
-                    <textarea id="ts_section_content_characters" class="text_pole textarea_compact" rows="4" placeholder="人物 summary will appear here..."></textarea>
+                    <textarea id="ts_section_content_characters" class="text_pole textarea_compact" rows="4" placeholder="人物摘要将显示在这里……"></textarea>
                     <div id="ts_section_settings_characters" class="ts_section_settings" style="display:none;">
                         <label for="ts_section_prompt_characters" class="title_restorable">
-                            <span>人物 Prompt</span>
+                            <span>人物总结提示词</span>
                             <div id="ts_section_prompt_restore_characters" title="恢复默认提示词" class="right_menu_button">
                                 <div class="fa-solid fa-clock-rotate-left"></div>
                             </div>
@@ -106,7 +106,7 @@
                     <textarea id="ts_section_content_body" class="text_pole textarea_compact" rows="4" placeholder="事件与剧情摘要将显示在这里……"></textarea>
                     <div id="ts_section_settings_body" class="ts_section_settings" style="display:none;">
                         <label for="ts_section_prompt_body" class="title_restorable">
-                            <span>事件与剧情 Prompt</span>
+                            <span>事件与剧情总结提示词</span>
                             <div id="ts_section_prompt_restore_body" title="恢复默认提示词" class="right_menu_button">
                                 <div class="fa-solid fa-clock-rotate-left"></div>
                             </div>
@@ -134,7 +134,7 @@
                     <textarea id="ts_section_content_lore" class="text_pole textarea_compact" rows="4" placeholder="世界观与设定摘要将显示在这里……"></textarea>
                     <div id="ts_section_settings_lore" class="ts_section_settings" style="display:none;">
                         <label for="ts_section_prompt_lore" class="title_restorable">
-                            <span>世界观与设定 Prompt</span>
+                            <span>世界观与设定总结提示词</span>
                             <div id="ts_section_prompt_restore_lore" title="恢复默认提示词" class="right_menu_button">
                                 <div class="fa-solid fa-clock-rotate-left"></div>
                             </div>
@@ -157,7 +157,7 @@
                 <div id="tsSettingsBlock" style="display:none;">
                     <div>
                         <label for="ts_override_response_length">
-                            <span>API 回复长度</span> (<span id="ts_override_response_length_value"></span> tokens)
+                            <span>API 回复长度</span> （<span id="ts_override_response_length_value"></span> Token）
                             <small class="ts_disabled_hint">0 = 默认</small>
                         </label>
                         <input id="ts_override_response_length" type="range" value="{{defaultSettings.overrideResponseLength}}" min="{{defaultSettings.overrideResponseLengthMin}}" max="{{defaultSettings.overrideResponseLengthMax}}" step="{{defaultSettings.overrideResponseLengthStep}}" />
@@ -190,10 +190,10 @@
                             <input type="radio" name="ts_position" value="0" />
                             <span>主提示词 / 故事正文之后</span>
                         </label>
-                        <label class="flex-container alignItemsCenter" title="How many messages before the current end of the chat.">
+                        <label class="flex-container alignItemsCenter" title="距离当前聊天末尾的消息数。">
                             <input type="radio" name="ts_position" value="1" />
                             <span>聊天内深度位置</span> <input id="ts_depth" class="text_pole widthUnset" type="number" min="0" max="9999" />
-                            <span>as</span>
+                            <span>身份</span>
                             <select id="ts_role" class="text_pole widthNatural">
                                 <option value="0">系统</option>
                                 <option value="1">用户</option>
