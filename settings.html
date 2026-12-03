@@ -1,0 +1,208 @@
+<div id="ts_settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <div class="flex-container alignitemscenter margin0">
+                <b>Tech-Summarize</b>
+                <i id="tsExtensionPopoutButton" class="fa-solid fa-window-restore menu_button margin0"></i>
+            </div>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+        <div class="inline-drawer-content">
+            <div id="tsExtensionDrawerContents">
+                <div>
+                    <label>
+                        提示词构建方式
+                    </label>
+                    <label class="checkbox_label" for="ts_prompt_builder_raw_blocking" title="插件将使用尚未总结的消息自行构建提示词。总结完成前会阻塞聊天。">
+                        <input id="ts_prompt_builder_raw_blocking" type="radio" name="ts_prompt_builder" value="1" />
+                        <span>原始模式（阻塞）</span>
+                    </label>
+                    <label class="checkbox_label" for="ts_prompt_builder_raw_non_blocking" title="插件将使用尚未总结的消息自行构建提示词。生成摘要时不会阻塞聊天。">
+                        <input id="ts_prompt_builder_raw_non_blocking" type="radio" name="ts_prompt_builder" value="2" />
+                        <span>原始模式（非阻塞）</span>
+                    </label>
+                    <label class="checkbox_label" id="ts_prompt_builder_default" title="插件使用常规主提示词构建器，并将总结请求添加为最后一条系统消息。">
+                        <input id="ts_prompt_builder_default" type="radio" name="ts_prompt_builder" value="0" />
+                        <span>经典模式（阻塞）</span>
+                    </label>
+                    <label class="checkbox_label" for="ts_prompt_builder_profile" title="插件自行构建提示词（角色卡、玩家人设、作者注释、世界信息、上次摘要及尚未总结的消息，不包含系统提示词），并通过独立连接配置发送。只总结尚未总结的消息，不阻塞聊天。">
+                        <input id="ts_prompt_builder_profile" type="radio" name="ts_prompt_builder" value="3" />
+                        <span>连接配置（非阻塞，仅总结未总结内容）</span>
+                    </label>
+                    <label class="checkbox_label" for="ts_prompt_builder_profile_classic" title="类似连接配置模式，但采用经典方式：每次尽可能纳入最近的消息，并重新总结整个聊天，而不是只处理尚未总结的消息。通过独立连接配置发送，不阻塞聊天。">
+                        <input id="ts_prompt_builder_profile_classic" type="radio" name="ts_prompt_builder" value="4" />
+                        <span>连接配置（经典模式，重新总结整个聊天）</span>
+                    </label>
+                </div>
+                <div id="ts_connection_block" style="display:none;">
+                    <label for="ts_connection_profile">连接配置（用于总结的模型）</label>
+                    <small>使用不同于主回复的模型进行总结。</small>
+                    <select id="ts_connection_profile" class="text_pole"></select>
+                    <label for="ts_completion_preset">补全预设</label>
+                    <select id="ts_completion_preset" class="text_pole"></select>
+                    <label for="ts_connection_context">
+                        <span>上下文长度（Token）</span>
+                        <small class="ts_disabled_hint">0 = 自动（预设 / 应用）</small>
+                    </label>
+                    <input id="ts_connection_context" class="text_pole" type="number" min="0" max="2000000" step="512" value="0" />
+                </div>
+
+                <!-- Global controls row -->
+                <div class="ts_contents_controls">
+                    <div id="ts_force_summarize_all" class="menu_button menu_button_icon" title="立即总结所有分区。">
+                        <i class="fa-solid fa-database"></i>
+                        <span>总结全部</span>
+                    </div>
+                    <label for="ts_skipWIAN" title="从待总结文本中排除世界信息和作者注释。">
+                        <input id="ts_skipWIAN" type="checkbox" />
+                        <span>不包含世界信息/作者注释</span>
+                    </label>
+                </div>
+
+                <!-- Section: 人物 -->
+                <div class="ts_section_block">
+                    <div class="ts_section_header">
+                        <b>人物</b>
+                        <div class="ts_section_header_buttons">
+                            <div id="ts_force_summarize_characters" class="menu_button menu_button_icon margin0" title="Summarize 人物 now">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <div id="ts_section_settings_toggle_characters" class="menu_button menu_button_icon margin0" title="分区设置">
+                                <i class="fa-solid fa-cog"></i>
+                            </div>
+                            <div id="ts_section_content_restore_characters" class="menu_button menu_button_icon margin0" title="Restore previous 人物 summary">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <textarea id="ts_section_content_characters" class="text_pole textarea_compact" rows="4" placeholder="人物 summary will appear here..."></textarea>
+                    <div id="ts_section_settings_characters" class="ts_section_settings" style="display:none;">
+                        <label for="ts_section_prompt_characters" class="title_restorable">
+                            <span>人物 Prompt</span>
+                            <div id="ts_section_prompt_restore_characters" title="恢复默认提示词" class="right_menu_button">
+                                <div class="fa-solid fa-clock-rotate-left"></div>
+                            </div>
+                        </label>
+                        <textarea id="ts_section_prompt_characters" class="text_pole textarea_compact" rows="4" placeholder="人物总结提示词……"></textarea>
+                    </div>
+                </div>
+
+                <!-- Section: Events & Plot -->
+                <div class="ts_section_block">
+                    <div class="ts_section_header">
+                        <b>事件与剧情</b>
+                        <div class="ts_section_header_buttons">
+                            <div id="ts_force_summarize_body" class="menu_button menu_button_icon margin0" title="立即总结事件与剧情">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <div id="ts_section_settings_toggle_body" class="menu_button menu_button_icon margin0" title="分区设置">
+                                <i class="fa-solid fa-cog"></i>
+                            </div>
+                            <div id="ts_section_content_restore_body" class="menu_button menu_button_icon margin0" title="恢复上一个事件与剧情摘要">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>                            
+                        </div>
+                    </div>
+                    <textarea id="ts_section_content_body" class="text_pole textarea_compact" rows="4" placeholder="事件与剧情摘要将显示在这里……"></textarea>
+                    <div id="ts_section_settings_body" class="ts_section_settings" style="display:none;">
+                        <label for="ts_section_prompt_body" class="title_restorable">
+                            <span>事件与剧情 Prompt</span>
+                            <div id="ts_section_prompt_restore_body" title="恢复默认提示词" class="right_menu_button">
+                                <div class="fa-solid fa-clock-rotate-left"></div>
+                            </div>
+                        </label>
+                        <textarea id="ts_section_prompt_body" class="text_pole textarea_compact" rows="4" placeholder="事件总结提示词……"></textarea>
+                    </div>
+                </div>
+
+                <!-- Section: World & Lore -->
+                <div class="ts_section_block">
+                    <div class="ts_section_header">
+                        <b>世界观与设定</b>
+                        <div class="ts_section_header_buttons">
+                            <div id="ts_force_summarize_lore" class="menu_button menu_button_icon margin0" title="立即总结世界观与设定">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <div id="ts_section_settings_toggle_lore" class="menu_button menu_button_icon margin0" title="分区设置">
+                                <i class="fa-solid fa-cog"></i>
+                            </div>
+                            <div id="ts_section_content_restore_lore" class="menu_button menu_button_icon margin0" title="恢复上一个世界观与设定摘要">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <textarea id="ts_section_content_lore" class="text_pole textarea_compact" rows="4" placeholder="世界观与设定摘要将显示在这里……"></textarea>
+                    <div id="ts_section_settings_lore" class="ts_section_settings" style="display:none;">
+                        <label for="ts_section_prompt_lore" class="title_restorable">
+                            <span>世界观与设定 Prompt</span>
+                            <div id="ts_section_prompt_restore_lore" title="恢复默认提示词" class="right_menu_button">
+                                <div class="fa-solid fa-clock-rotate-left"></div>
+                            </div>
+                        </label>
+                        <textarea id="ts_section_prompt_lore" class="text_pole textarea_compact" rows="4" placeholder="世界观与设定总结提示词……"></textarea>
+                    </div>
+                </div>
+
+                <!-- Global settings toggle -->
+                <div class="ts_contents_controls">
+                    <div id="tsSettingsBlockToggle" class="menu_button menu_button_icon" title="编辑注入模板、注入位置、提示词构建方式等。">
+                        <i class="fa-solid fa-cog"></i>
+                        <span>摘要设置</span>
+                    </div>
+                    <div id="ts_reset_prompts" class="menu_button menu_button_icon" title="将所有分区提示词和注入模板恢复为默认值，不会更改摘要内容。">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <span>重置提示词</span>
+                    </div>
+                </div>
+                <div id="tsSettingsBlock" style="display:none;">
+                    <div>
+                        <label for="ts_override_response_length">
+                            <span>API 回复长度</span> (<span id="ts_override_response_length_value"></span> tokens)
+                            <small class="ts_disabled_hint">0 = 默认</small>
+                        </label>
+                        <input id="ts_override_response_length" type="range" value="{{defaultSettings.overrideResponseLength}}" min="{{defaultSettings.overrideResponseLengthMin}}" max="{{defaultSettings.overrideResponseLengthMax}}" step="{{defaultSettings.overrideResponseLengthStep}}" />
+                        <label for="ts_max_messages_per_request">
+                            <span>[原始/连接配置] 单次请求的最大消息数</span> (<span id="ts_max_messages_per_request_value"></span>)
+                            <small class="ts_disabled_hint">0 = 不限制</small>
+                        </label>
+                        <input id="ts_max_messages_per_request" type="range" value="{{defaultSettings.maxMessagesPerRequest}}" min="{{defaultSettings.maxMessagesPerRequestMin}}" max="{{defaultSettings.maxMessagesPerRequestMax}}" step="{{defaultSettings.maxMessagesPerRequestStep}}" />
+                    </div>
+                    <div class="ts_template">
+                        <label for="ts_template">注入模板</label>
+                        <textarea id="ts_template" class="text_pole textarea_compact" rows="3" placeholder="使用 {{summary_characters}}、{{summary_body}}、{{summary_lore}} 插入对应分区内容；{{summary}} 插入全部摘要。"></textarea>
+                    </div>
+                    <label for="ts_position">注入位置</label>
+                    <label class="checkbox_label" for="ts_include_wi_scan" title="将最新摘要纳入世界信息扫描。">
+                        <input id="ts_include_wi_scan" type="checkbox" />
+                        <span>参与世界信息扫描</span>
+                    </label>
+                    <div class="radio_group">
+                        <label>
+                            <input type="radio" name="ts_position" value="-1" />
+                            <span>不注入</span>
+                            <i class="fa-solid fa-info-circle" title="摘要不会注入提示词，但仍可通过宏调用。"></i>
+                        </label>
+                        <label>
+                            <input type="radio" name="ts_position" value="2" />
+                            <span>主提示词 / 故事正文之前</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="ts_position" value="0" />
+                            <span>主提示词 / 故事正文之后</span>
+                        </label>
+                        <label class="flex-container alignItemsCenter" title="How many messages before the current end of the chat.">
+                            <input type="radio" name="ts_position" value="1" />
+                            <span>聊天内深度位置</span> <input id="ts_depth" class="text_pole widthUnset" type="number" min="0" max="9999" />
+                            <span>as</span>
+                            <select id="ts_role" class="text_pole widthNatural">
+                                <option value="0">系统</option>
+                                <option value="1">用户</option>
+                                <option value="2">助手</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
