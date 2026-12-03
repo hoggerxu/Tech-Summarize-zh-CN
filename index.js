@@ -1320,6 +1320,64 @@ function doPopout(e) {
     }
 }
 
+// --- Import / export summaries ---
+function exportAllSummaries() {
+    const sections = settings().sections || {};
+    const backup = {
+        format: 'tech-summarize-backup',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        summaries: {
+            characters: sections.characters?.content || '',
+            body: sections.body?.content || '',
+            lore: sections.lore?.content || '',
+        },
+    };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+    link.href = url;
+    link.download = `Tech-Summarize-摘要备份-${stamp}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toastr.success('三个分区的摘要已导出。');
+}
+
+async function importAllSummaries(file) {
+    if (!file) return;
+    try {
+        const backup = JSON.parse(await file.text());
+        if (backup?.format !== 'tech-summarize-backup' || !backup.summaries || typeof backup.summaries !== 'object') {
+            throw new Error('文件格式不正确，或不是 Tech-Summarize 摘要备份。');
+        }
+        const imported = {};
+        for (const section of summarySections) {
+            const value = backup.summaries[section];
+            if (value !== undefined && typeof value !== 'string') {
+                throw new Error(`“${section}”分区内容格式不正确。`);
+            }
+            imported[section] = value || '';
+        }
+        if (!summarySections.some(section => imported[section].trim())) {
+            throw new Error('备份文件中没有可导入的摘要内容。');
+        }
+        if (!window.confirm('导入将替换本设备当前的三个摘要分区（人物、事件与剧情、世界观与设定），不会覆盖提示词和其他插件设置。建议先导出当前摘要备份。确定继续吗？')) return;
+
+        setSectionContents(imported, true);
+        reinsertMemory();
+        saveSettingsDebounced();
+        toastr.success('摘要导入成功，已更新当前聊天的摘要。');
+    } catch (error) {
+        console.error('Tech-Summarize import failed:', error);
+        toastr.error(error.message || '导入失败，请检查备份文件。');
+    } finally {
+        $('#ts_import_file').val('');
+    }
+}
+
 // --- Setup listeners ---
 
 function setupListeners() {
@@ -1341,6 +1399,12 @@ function setupListeners() {
     $('#ts_max_messages_per_request').off('input').on('input', onMaxMessagesPerRequestInput);
     $('#ts_include_wi_scan').off('input').on('input', onIncludeWIScanInput);
     $('#ts_force_summarize_all').off('click').on('click', () => forceSummarizeChat(false));
+    $('#ts_export_all').off('click').on('click', exportAllSummaries);
+    $('#ts_import_all').off('click').on('click', () => $('#ts_import_file').trigger('click'));
+    $('#ts_import_file').off('change').on('change', function () {
+        const file = this.files?.[0];
+        if (file) importAllSummaries(file);
+    });
     $('#ts_reset_prompts').off('click').on('click', onResetPromptsClick);
     $('#tsSettingsBlockToggle').off('click').on('click', function () {
         // Refresh the connection lists each time the panel opens, in case profiles changed.
