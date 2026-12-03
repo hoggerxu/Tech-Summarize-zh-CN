@@ -49,6 +49,15 @@
 
                 <!-- Global controls row -->
                 <div class="ts_contents_controls">
+                    <div id="ts_export_all" class="menu_button menu_button_icon" title="将三个摘要分区导出为 JSON 备份。">
+                        <i class="fa-solid fa-file-export"></i>
+                        <span>导出摘要</span>
+                    </div>
+                    <div id="ts_import_all" class="menu_button menu_button_icon" title="导入其他设备导出的 JSON 摘要备份。">
+                        <i class="fa-solid fa-file-import"></i>
+                        <span>导入摘要</span>
+                    </div>
+                    <input id="ts_import_file" type="file" accept=".json,application/json" style="display:none" />
                     <div id="ts_force_summarize_all" class="menu_button menu_button_icon" title="立即总结所有分区。">
                         <i class="fa-solid fa-database"></i>
                         <span>总结全部</span>
